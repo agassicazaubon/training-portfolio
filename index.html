@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agassi Cazaubon - Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            color: #1e293b;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: relative;
+            background: #1a1f36;
+            color: white;
+            padding: 80px 40px;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #1a1f36 100%);
+            opacity: 0.95;
+            z-index: 1;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 3;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .header-text h1 {
+            font-size: 4em;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-text p {
+            font-size: 1.5em;
+            font-weight: 300;
+            opacity: 0.95;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .training-tile {
+            background: white;
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .training-tile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(to right, #2c3e50, #34495e, #455a7c);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .training-tile:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .training-tile:hover::before {
+            opacity: 1;
+        }
+
+        .training-tile h2 {
+            color: #0f172a;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .training-tile h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            border-radius: 2px;
+        }
+
+        .training-tile p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        .training-tile h3 {
+            color: #1e293b;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .training-tile ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .training-tile ul li {
+            padding: 16px 0 16px 40px;
+            position: relative;
+            font-size: 1em;
+            color: #475569;
+            line-height: 1.8;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+
+        .training-tile ul li:last-child {
+            border-bottom: none;
+        }
+
+        .training-tile ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .training-tile ul li::after {
+            content: '✓';
+            position: absolute;
+            left: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .training-tile ul li:hover {
+            padding-left: 45px;
+            color: #1e293b;
+        }
+
+        .friend-signal {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .foe-signal {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .service-tip {
+            color: #d97706;
+            font-weight: 600;
+        }
+
+        .image-container {
+            margin: 30px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .image-container p {
+            text-align: center;
+            font-size: 0.95em;
+            color: #64748b;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .training-tile {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .training-tile:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .training-tile:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .training-tile:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @media (max-width: 1024px) {
+            .training-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                justify-items: center;
+            }
+
+            .header-text h1 {
+                font-size: 3em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 20px;
+            }
+
+            .header-text h1 {
+                font-size: 2.5em;
+            }
+
+            .header-text p {
+                font-size: 1.2em;
+            }
+
+            .profile-photo {
+                width: 160px;
+                height: 160px;
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2em;
+            }
+
+            .training-tile {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <img src="profile-photo.png" alt="Agassi Cazaubon" class="profile-photo">
+            <div class="header-text">
+                <h1>Agassi Cazaubon</h1>
+                <p>Professional Training & Development Portfolio</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>Professional Training Sessions - Sample Examples</h2>
+        </div>
+        
+        <div class="training-grid">
+            
+            <div class="training-tile">
+                <h2>Nonverbal Communication: Friend vs. Foe Signals</h2>
+                <p>This session focused on interpreting and utilizing body language to assess rapport and influence interactions, based on the brain's hardwired 'territory scan'.</p>
+                
+                <h3>Key Friend Signals</h3>
+                
+                <div class="image-container">
+                    <img src="head_tilt_woman.jpg" alt="Woman performing a head tilt">
+                    <p>Head Tilt: Signals trust and approachability</p>
+                </div>
+                
+                <ul>
+                    <li><span class="friend-signal">Isopraxism (Mirroring):</span> Making a conscious effort to mirror another person's body language creates a favorable impression, facilitating friendship development.</li>
+                    <li><span class="friend-signal">The Head Tilt:</span> A strong signal that conveys trustworthiness, friendliness, and attractiveness.</li>
+                    <li><span class="friend-signal">Genuine Smile:</span> Characterized by upturned mouth corners and wrinkling around the eyes, viewed as more sincere than forced smiles.</li>
+                </ul>
+
+                <h3>Key Foe Signals</h3>
+                
+                <div class="image-container">
+                    <img src="furrowed_eyebrows_man.jpg" alt="Man with furrowed eyebrows">
+                    <p>Furrowed Eyebrows: Often associated with disapproval, uncertainty, or anger</p>
+                </div>
+                
+                <ul>
+                    <li><span class="foe-signal">Elongated Gaze (Stare):</span> Gazing that continues beyond a second is perceived as aggression and triggers a defensive, "shields up" response.</li>
+                    <li><span class="foe-signal">Aggressive Stance:</span> A wide stance with arms akimbo (hands on hips) lowers the center of gravity and signals dominance/preparation for conflict.</li>
+                    <li><span class="foe-signal">Absence of Mirroring:</span> Being out of synchrony is a foe signal that triggers discomfort and discourages rapport.</li>
+                </ul>
+            </div>
+            
+            <div class="training-tile">
+                <h2>Customer Service: The Seven Tips for Building Rapport</h2>
+                <p>Focused training on creating an environment that predisposes customers to like me, which helps address complaints properly and gain assistance.</p>
+                
+                <h3>Core Service Techniques</h3>
+                <ul>
+                    <li><span class="service-tip">Introduce Yourself by Name:</span> Personal introductions make a server appear friendlier and more personable, predisposing customers to leave higher tips.</li>
+                    <li><span class="service-tip">Create Reciprocity:</span> When people receive something small, they are predisposed to reciprocate, such as by leaving a larger tip.</li>
+                    <li><span class="service-tip">Repeat the Customer's Order:</span> Repeating orders creates a feeling of sameness and rapport, leading to increased liking.</li>
+                    <li><span class="service-tip">Provide Good Service:</span> The foundation of a good tip involves a warm smile, order repetition, refilling drinks, and learning to speed-read customer needs.</li>
+                </ul>
+                
+                <h3>Nonverbal Service Advantage</h3>
+                <ul>
+                    <li><span class="service-tip">Light Touch (for female staff):</span> A light touch on the shoulder, hand, or arm can produce a feeling of friendliness and lead to higher tips, but caution is advised to avoid negative perception.</li>
+                    <li><span class="service-tip">Wear Hair Ornamentation (for female staff):</span> Wearing items like flowers or barrettes may cause customers to perceive the server as more attractive, leading to higher tips.</li>
+                </ul>
+            </div>
+
+            <div class="training-tile">
+                <h2>Diversity Awareness: Creating Inclusive Customer Experiences</h2>
+                <p>Comprehensive training on providing respectful, empathetic, and professional service to all customers, embracing diversity in ability, race, gender, body type, sexual orientation, culture, and more.</p>
+                
+                <h3>Inclusive Interaction Framework</h3>
+                <ul>
+                    <li><span class="service-tip">Pause & Reset Biases:</span> Take a breath before greeting a customer. Replace assumptions with curiosity: "How can I make them feel welcome?"</li>
+                    <li><span class="service-tip">Use Neutral, Respectful Language:</span> Use people-first language and avoid personal comments or pity. Ask "Is there anything I can do to make your experience more comfortable?"</li>
+                    <li><span class="service-tip">Ask, Don't Assume:</span> Use open-ended questions like "How can I best support you today?" or "Are there any preferences I should know about?"</li>
+                    <li><span class="service-tip">Stay Professional Under Pressure:</span> If surprised or unsure, stay calm and kind. Practice grounding techniques: three deep breaths or counting to five.</li>
+                    <li><span class="service-tip">Follow the Customer's Lead:</span> Mirror their tone and respect their boundaries. If they say "I'm fine," don't push.</li>
+                </ul>
+
+                <h3>Practical Tips for Inclusive Service</h3>
+                <ul>
+                    <li>Make eye contact and smile to build trust with all customers</li>
+                    <li>Respect cultural preferences and ensure accessibility</li>
+                    <li>Don't comment on a customer's appearance unless relevant</li>
+                    <li>Always ask for consent before assisting</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
